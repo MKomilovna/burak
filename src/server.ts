@@ -1,2 +1,15 @@
-import dotenv from 'dotenv';
+import dns from "dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]); //DNS xatosini tuzatish
+
+import dotenv from "dotenv";
 dotenv.config();
+
+import mongoose from "mongoose";
+
+mongoose
+.connect(process.env.MONGO_URL as string, {})
+.then((data) => {
+    console.log("MongoDB connection succeed");
+    const PORT = process.env.PORT ?? 3003;
+})
+.catch(err => console.log("ERROR on connection MongoDB", err));
