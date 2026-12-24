@@ -3,7 +3,7 @@
 -Naming Standards
     function, method,variable => CAMEL
     class => PASCAL
-    folder => KEBAB
+    folder, file => KEBAB
     css => SNAKE
 -Error handling
 */
