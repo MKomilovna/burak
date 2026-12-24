@@ -1,7 +1,6 @@
 import express from "express";
 import path from "path";
 import router from "./router";
-import ruterAdmin from "./routerAdmin";
 import routerAdmin from "./routerAdmin";
 
 /** 1-ENTRANCE **/
