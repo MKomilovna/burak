@@ -14,6 +14,24 @@ Rest API
 GraphQL API
 ... */
 
+// TASK P:
+// Parametr sifatida yagona object qabul qiladigan function yozing.
+// Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
+// MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
+
+//TASK P
+function objectToArray(obj: Record<string, unknown>) {
+  const result: [string, unknown][] = [];
+  for (const key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      result.push([key, obj[key]]);
+    }
+  }
+  return result;
+}
+
+console.log(objectToArray({ a: 28, b: 21 }));
+
 // TASK O:
 // Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
 // Va array ichidagi sonlar yig'indisini hisoblab chiqgan javobni qaytarsin
@@ -22,17 +40,17 @@ GraphQL API
 // Qolganlari nested bo'lib yoki type'lari number emas.
 
 // TASK O:
-function calculateSumOfNumbers(arr: unknown[]): number {
-    let sum = 0;
-   for (const item of arr) {
-        if (typeof item === "number") {
-            sum += item;
-        }
-    }
-    return sum;
-}
-console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 25])); // 35
-console.log(calculateSumOfNumbers(["5", [2], null]));                  // 0
+// function calculateSumOfNumbers(arr: unknown[]): number {
+//     let sum = 0;
+//    for (const item of arr) {
+//         if (typeof item === "number") {
+//             sum += item;
+//         }
+//     }
+//     return sum;
+// }
+// console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 25])); // 35
+// console.log(calculateSumOfNumbers(["5", [2], null]));                  // 0
 
 //TASK N:
 //Shunday function yozing, u string qabul qilsin va string palindrom yani togri oqilganda ham, orqasidan oqilganda ham bir hil oqiladigan
