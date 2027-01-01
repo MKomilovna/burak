@@ -14,23 +14,28 @@ Rest API
 GraphQL API
 ... */
 
+/* 
+Traditional FD => BSSR => EJS
+Modern FD => SPA => REACT 
+*/
+
 // TASK P:
 // Parametr sifatida yagona object qabul qiladigan function yozing.
 // Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
 // MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
 
 //TASK P
-function objectToArray(obj: Record<string, unknown>) {
-  const result: [string, unknown][] = [];
-  for (const key in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      result.push([key, obj[key]]);
-    }
-  }
-  return result;
-}
+// function objectToArray(obj: Record<string, unknown>) {
+//   const result: [string, unknown][] = [];
+//   for (const key in obj) {
+//     if (Object.prototype.hasOwnProperty.call(obj, key)) {
+//       result.push([key, obj[key]]);
+//     }
+//   }
+//   return result;
+// }
 
-console.log(objectToArray({ a: 28, b: 21 }));
+// console.log(objectToArray({ a: 28, b: 21 }));
 
 // TASK O:
 // Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
